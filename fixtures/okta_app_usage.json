@@ -1,0 +1,26 @@
+[
+  {
+    "id": "okta-app-0231",
+    "app_name": "Invoice Automation Platform",
+    "vendor": "Fenwick Analytics",
+    "assigned_seats": "30",
+    "active_users_30d": "18",
+    "last_activity": "2026-08-10T14:00:00Z"
+  },
+  {
+    "id": "okta-app-0117",
+    "app_name": "Managed VPN Client",
+    "vendor": "Northwind Networks",
+    "assigned_seats": "4",
+    "active_users_30d": "4",
+    "last_activity": "2026-08-17T09:12:00Z"
+  },
+  {
+    "id": "okta-app-0342",
+    "app_name": "Freight Tracking Portal",
+    "vendor": "Bright Path Logistics",
+    "assigned_seats": "12",
+    "active_users_30d": "3",
+    "last_activity": "2026-07-02T11:45:00Z"
+  }
+]

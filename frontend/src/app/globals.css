@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  /* A very slightly cool-tinted off-white, not pure #fff — gives white
+     Card surfaces (see ui.tsx) real visual lift instead of blending flat
+     into the page. Bias direction matches the indigo brand accent. */
+  --background: #f7f8fb;
+  --foreground: #0f172a;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Geist is already loaded via next/font (see app/layout.tsx) and wired
+     into --font-sans above — this used to be hardcoded back to
+     Arial/Helvetica, silently discarding it. */
+  font-family: var(--font-sans), system-ui, sans-serif;
+}

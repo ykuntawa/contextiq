@@ -1,0 +1,29 @@
+[
+  {
+    "id": "0061-DEAL-001",
+    "vendor_id": "V100",
+    "deal_name": "Acme Corp / Northwind Networks - Managed VPN Renewal",
+    "amount": 128000,
+    "stage": "Closed Won",
+    "close_date": "2026-01-15",
+    "owner": "sales-ops@acme.com"
+  },
+  {
+    "id": "0061-DEAL-014",
+    "vendor_id": "V204",
+    "deal_name": "Acme Corp / Fenwick Analytics - Invoice Automation Platform",
+    "amount": 64500,
+    "stage": "Closed Won",
+    "close_date": "2026-03-02",
+    "owner": "sales-ops@acme.com"
+  },
+  {
+    "id": "0061-DEAL-027",
+    "vendor_id": "V318",
+    "deal_name": "Acme Corp / Bright Path Logistics - Freight Services Contract",
+    "amount": 210000,
+    "stage": "Negotiation",
+    "close_date": "2026-09-30",
+    "owner": "sales-ops@acme.com"
+  }
+]

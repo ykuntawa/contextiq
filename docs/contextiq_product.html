@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContextIQ</title>
+<style>
+  /* ─── Tokens ─────────────────────────────── */
+  :root {
+    --navy:       #0A0F1E;
+    --navy-mid:   #111827;
+    --navy-light: #1E2A3B;
+    --blue:       #1D4ED8;
+    --blue-lt:    #EFF6FF;
+    --blue-mid:   #BFDBFE;
+    --emerald:    #10B981;
+    --emerald-lt: #ECFDF5;
+    --amber:      #F59E0B;
+    --amber-lt:   #FFFBEB;
+    --red:        #EF4444;
+    --red-lt:     #FEF2F2;
+    --purple:     #8B5CF6;
+    --slate:      #6B7280;
+    --slate-lt:   #9CA3AF;
+    --border:     #E5E7EB;
+    --border-dk:  #374151;
+    --bg:         #F9FAFB;
+    --white:      #FFFFFF;
+    --text:       #111827;
+    --text-2:     #374151;
+    --text-3:     #6B7280;
+    --font-ui:    'Inter', -apple-system, sans-serif;
+    --font-mono:  'JetBrains Mono', 'Courier New', monospace;
+    --top-h:      48px;
+    --side-w:     220px;
+    --radius:     8px;
+    --radius-sm:  5px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─── Top nav ────────────────────────────── */
+  .top-nav {
+    height: var(--top-h);
+    background: var(--navy-mid);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 0;
+    flex-shrink: 0;
+    border-bottom: 1px solid #1F2937;
+    z-index: 100;
+  }
+
+  .brand {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.3px;
+    margin-right: 24px;
+  }
+  .brand span { color: var(--blue); }
+
+  .top-tabs {
+    display: flex;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .top-tab {
+    height: var(--top-h);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--slate-lt);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.12s;
+    user-select: none;
+  }
+  .top-tab:hover { color: #fff; }
+  .top-tab.active {
+    color: #fff;
+    border-bottom-color: var(--blue);
+  }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  .app-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: #1E2A3B;
+    color: var(--blue-mid);
+    border: 1px solid #1D4ED840;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* ─── Body layout ────────────────────────── */
+  .body-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ─── Left sidebar ───────────────────────── */
+  .sidebar {
+    width: var(--side-w);
+    background: var(--navy);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 12px 0;
+    border-right: 1px solid #1A2332;
+  }
+
+  .sidebar-section {
+    padding: 0 10px;
+    margin-bottom: 20px;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #374151;
+    padding: 0 8px;
+    margin-bottom: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.1s;
+    margin-bottom: 1px;
+  }
+  .nav-item:hover { background: #1A2332; }
+  .nav-item.active { background: #1E3A5F; }
+
+  .nav-item-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .nav-icon {
+    width: 16px;
+    text-align: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .nav-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #9CA3AF;
+  }
+  .nav-item:hover .nav-label { color: #D1D5DB; }
+  .nav-item.active .nav-label { color: #fff; }
+
+  .nav-count {
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    background: #EF444420;
+    color: #FCA5A5;
+  }
+  .nav-count.amber {
+    background: #F59E0B20;
+    color: #FCD34D;
+  }
+  .nav-count.blue {
+    background: #1D4ED820;
+    color: #93C5FD;
+  }
+
+  /* ─── Main content ───────────────────────── */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    display: none;
+    flex-direction: column;
+  }
+  .main.active { display: flex; }
+
+  /* Page header */
+  .page-header {
+    padding: 20px 28px 0;
+    flex-shrink: 0;
+  }
+  .page-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .page-sub {
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  /* Filter / action bar */
+  .action-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    background: var(--white);
+  }
+
+  .filter-chip {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text-3);
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+  .filter-chip:hover { border-color: var(--blue); color: var(--blue); }
+  .filter-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .spacer { flex: 1; }
+
+  .btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text-2);
+    cursor: pointer;
+    font-family: var(--font-ui);
+  }
+  .btn:hover { background: var(--bg); }
+  .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn.primary:hover { background: #1A44B8; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+
+  /* Content area */
+  .content-area {
+    padding: 20px 28px;
+    flex: 1;
+  }
+
+  /* ─── Insight cards ──────────────────────── */
+  .insight-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+    cursor: pointer;
+  }
+  .insight-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .insight-card.expanded { box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+
+  .card-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .severity-bar {
+    width: 4px;
+    min-height: 72px;
+    flex-shrink: 0;
+    align-self: stretch;
+  }
+  .severity-bar.high { background: var(--red); }
+  .severity-bar.medium { background: var(--amber); }
+  .severity-bar.low { background: var(--emerald); }
+
+  .card-body {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .card-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-content { flex: 1; }
+
+  .card-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-3);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .severity-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+  }
+  .severity-pill.high { background: var(--red-lt); color: var(--red); }
+  .severity-pill.medium { background: var(--amber-lt); color: var(--amber); }
+  .severity-pill.low { background: var(--emerald-lt); color: var(--emerald); }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--text-3);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .citation-line {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--blue);
+    background: var(--blue-lt);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+  }
+
+  .card-meta {
+    font-size: 11px;
+    color: var(--slate);
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 14px 16px 14px 0;
+    flex-shrink: 0;
+  }
+
+  .recovery-badge {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--emerald);
+    white-space: nowrap;
+  }
+
+  .card-btn-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  /* Expanded detail */
+  .card-detail {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 16px 16px 16px 36px;
+    background: var(--bg);
+  }
+  .card-detail.open { display: block; }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    margin-bottom: 14px;
+  }
+
+  .detail-field { }
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--slate);
+    margin-bottom: 3px;
+  }
+  .detail-value {
+    font-size: 13px;
+    color: var(--text);
+    font-family: var(--font-mono);
+  }
+  .detail-value.plain { font-family: var(--font-ui); }
+
+  .citation-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .citation-block-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--slate);
+    margin-bottom: 6px;
+  }
+  .citation-row {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-2);
+    padding: 3px 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .citation-source { color: var(--slate); }
+  .citation-arrow { color: var(--blue); }
+  .citation-value { color: var(--text); font-weight: 600; }
+
+  .action-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+    align-items: center;
+  }
+
+  .ack { font-size: 12px; color: var(--emerald); font-weight: 600; }
+
+  /* ─── Home view ──────────────────────────── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-value.green { color: var(--emerald); }
+  .stat-value.amber { color: var(--amber); }
+  .stat-value.red { color: var(--red); }
+  .stat-change {
+    font-size: 11px;
+    color: var(--slate);
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  /* ─── Records table ──────────────────────── */
+  .records-table {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .table-header {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr 0.8fr;
+    gap: 0;
+    padding: 10px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--slate);
+  }
+  .table-row {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr 0.8fr;
+    gap: 0;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.1s;
+    align-items: center;
+  }
+  .table-row:last-child { border-bottom: none; }
+  .table-row:hover { background: #F9FAFB; }
+
+  .record-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .record-sub { font-size: 11px; color: var(--slate); margin-top: 2px; }
+
+  .status-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+  .status-pill.active { background: var(--emerald-lt); color: var(--emerald); }
+  .status-pill.expiring { background: var(--amber-lt); color: var(--amber); }
+  .status-pill.review { background: var(--blue-lt); color: var(--blue); }
+  .status-pill.flagged { background: var(--red-lt); color: var(--red); }
+
+  /* ─── Search / Ask ───────────────────────── */
+  .ask-box {
+    background: var(--white);
+    border: 1.5px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 0 0 3px #1D4ED810;
+  }
+  .ask-icon { font-size: 16px; }
+  .ask-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-family: var(--font-ui);
+    color: var(--text);
+    background: transparent;
+  }
+  .ask-input::placeholder { color: var(--slate); }
+
+  .ask-response {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .ask-q { font-size: 12px; color: var(--slate); margin-bottom: 8px; }
+  .ask-a { font-size: 14px; color: var(--text); line-height: 1.6; margin-bottom: 10px; }
+  .ask-cite {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--blue);
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .suggestion-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .suggestion-chip {
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .suggestion-chip:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ─── Admin views ────────────────────────── */
+  .admin-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .admin-card-left .name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .admin-card-left .desc { font-size: 12px; color: var(--slate); margin-top: 3px; }
+  .admin-card-right { display: flex; gap: 8px; align-items: center; }
+
+  /* ─── Approvals ──────────────────────────── */
+  .approval-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  .approval-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .approval-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .approval-meta { font-size: 11px; color: var(--slate); margin-top: 3px; }
+  .approval-fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+  }
+  .af-label { font-size: 10px; font-weight: 700; color: var(--slate); text-transform: uppercase; margin-bottom: 3px; }
+  .af-value { font-size: 13px; font-family: var(--font-mono); color: var(--text); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ─── TOP NAV ─────────────────────────────────────── -->
+<div class="top-nav">
+  <div class="brand">Context<span>IQ</span></div>
+  <div class="top-tabs">
+    <div class="top-tab active" id="tt-workspace" onclick="switchTop('workspace')">Workspace</div>
+    <div class="top-tab" id="tt-admin" onclick="switchTop('admin')">Admin</div>
+  </div>
+  <div class="top-right">
+    <span class="app-badge">Contract Compliance</span>
+    <div class="avatar" title="Priya Sharma — AP Manager">PS</div>
+  </div>
+</div>
+
+<!-- ─── BODY ─────────────────────────────────────────── -->
+<div class="body-layout">
+
+  <!-- WORKSPACE SIDEBAR -->
+  <div class="sidebar" id="sidebar-workspace">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Workspace</div>
+      <div class="nav-item" id="nav-home" onclick="showView('home')">
+        <div class="nav-item-left">
+          <div class="nav-icon">⌂</div>
+          <div class="nav-label">Home</div>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-insights" onclick="showView('insights')">
+        <div class="nav-item-left">
+          <div class="nav-icon">◈</div>
+          <div class="nav-label">Insights</div>
+        </div>
+        <div class="nav-count">3</div>
+      </div>
+      <div class="nav-item" id="nav-records" onclick="showView('records')">
+        <div class="nav-item-left">
+          <div class="nav-icon">≡</div>
+          <div class="nav-label">Records</div>
+        </div>
+        <div class="nav-count blue">14</div>
+      </div>
+      <div class="nav-item" id="nav-approvals" onclick="showView('approvals')">
+        <div class="nav-item-left">
+          <div class="nav-icon">✓</div>
+          <div class="nav-label">Approvals</div>
+        </div>
+        <div class="nav-count amber">2</div>
+      </div>
+      <div class="nav-item" id="nav-reports" onclick="showView('reports')">
+        <div class="nav-item-left">
+          <div class="nav-icon">↗</div>
+          <div class="nav-label">Reports</div>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-ask" onclick="showView('ask')">
+        <div class="nav-item-left">
+          <div class="nav-icon">?</div>
+          <div class="nav-label">Ask</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN SIDEBAR -->
+  <div class="sidebar" id="sidebar-admin" style="display:none">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Configuration</div>
+      <div class="nav-item" id="nav-applications" onclick="showAdminView('applications')">
+        <div class="nav-item-left">
+          <div class="nav-icon">⊞</div>
+          <div class="nav-label">Applications</div>
+        </div>
+        <div class="nav-count blue">2</div>
+      </div>
+      <div class="nav-item" id="nav-contextobjects" onclick="showAdminView('contextobjects')">
+        <div class="nav-item-left">
+          <div class="nav-icon">⬡</div>
+          <div class="nav-label">Context Objects</div>
+        </div>
+        <div class="nav-count blue">3</div>
+      </div>
+      <div class="nav-item" id="nav-connectors" onclick="showAdminView('connectors')">
+        <div class="nav-item-left">
+          <div class="nav-icon">⇄</div>
+          <div class="nav-label">Connectors</div>
+        </div>
+        <div class="nav-count blue">4</div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Management</div>
+      <div class="nav-item" id="nav-users" onclick="showAdminView('users')">
+        <div class="nav-item-left">
+          <div class="nav-icon">◯</div>
+          <div class="nav-label">Users & Roles</div>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-notifications" onclick="showAdminView('notifications')">
+        <div class="nav-item-left">
+          <div class="nav-icon">◻</div>
+          <div class="nav-label">Notifications</div>
+        </div>
+      </div>
+      <div class="nav-item" id="nav-settings" onclick="showAdminView('settings')">
+        <div class="nav-item-left">
+          <div class="nav-icon">⚙</div>
+          <div class="nav-label">Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ WORKSPACE VIEWS ═══════════════════════════ -->
+
+  <!-- HOME -->
+  <div class="main" id="view-home">
+    <div class="page-header">
+      <div class="page-title">Good morning, Priya</div>
+      <div class="page-sub">3 new insights since yesterday · 2 approvals waiting</div>
+    </div>
+    <div class="content-area">
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">Open insights</div>
+          <div class="stat-value red">3</div>
+          <div class="stat-change">+2 since yesterday</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Recovered this month</div>
+          <div class="stat-value green">$84,200</div>
+          <div class="stat-change">across 6 invoices</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending approvals</div>
+          <div class="stat-value amber">2</div>
+          <div class="stat-change">oldest: 18 hours</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Invoices checked</div>
+          <div class="stat-value">142</div>
+          <div class="stat-change">this month</div>
+        </div>
+      </div>
+
+      <div class="section-label">Needs attention</div>
+      <div class="insight-card" onclick="showView('insights')">
+        <div class="card-main">
+          <div class="severity-bar high"></div>
+          <div class="card-body">
+            <div class="card-icon">⚠</div>
+            <div class="card-content">
+              <div class="card-eyebrow">
+                Invoice discrepancy · Vendor Contract
+                <span class="severity-pill high">High</span>
+              </div>
+              <div class="card-title">Cloud Infrastructure Services — INV-2026-0847 overbilled by $2,200 and SLA penalty not applied</div>
+              <div class="citation-line">contract.section_4_2 → invoice.line_3.unit_price</div>
+            </div>
+            <div class="card-actions">
+              <div class="recovery-badge">$52,200</div>
+              <div class="card-btn-row">
+                <button class="btn primary" onclick="event.stopPropagation();showView('insights')">Review</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="insight-card" onclick="showView('approvals')">
+        <div class="card-main">
+          <div class="severity-bar medium"></div>
+          <div class="card-body">
+            <div class="card-icon">⏱</div>
+            <div class="card-content">
+              <div class="card-eyebrow">Approval pending · Contract state</div>
+              <div class="card-title">Vendor Contract — CFO Approval required before contract moves to Active</div>
+              <div class="card-meta"><span>$84,000/year · waiting 18 hours</span></div>
+            </div>
+            <div class="card-actions">
+              <div class="card-btn-row">
+                <button class="btn" onclick="event.stopPropagation();showView('approvals')">View</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIGHTS -->
+  <div class="main" id="view-insights">
+    <div class="page-header">
+      <div class="page-title">Insights</div>
+      <div class="page-sub">What ContextIQ has found across your records — sorted by severity and time</div>
+    </div>
+    <div class="action-bar">
+      <div class="filter-chip active" onclick="filterInsight(this,'all')">All (3)</div>
+      <div class="filter-chip" onclick="filterInsight(this,'high')">High (1)</div>
+      <div class="filter-chip" onclick="filterInsight(this,'medium')">Medium (2)</div>
+      <div class="filter-chip" onclick="filterInsight(this,'resolved')">Resolved (6)</div>
+      <div class="spacer"></div>
+      <button class="btn">Export</button>
+    </div>
+    <div class="content-area">
+
+      <!-- Insight 1 — high severity, expanded by default -->
+      <div class="insight-card expanded" id="ic-1">
+        <div class="card-main" onclick="toggleInsight('ic-1')">
+          <div class="severity-bar high"></div>
+          <div class="card-body">
+            <div class="card-icon">⚠</div>
+            <div class="card-content">
+              <div class="card-eyebrow">
+                Invoice discrepancy · Vendor Contract · Cloud Infrastructure Services
+                <span class="severity-pill high">High</span>
+              </div>
+              <div class="card-title">INV-2026-0847 — rate overcharge of $2,200 and SLA penalty of $50,000 not deducted</div>
+              <div class="card-desc">Contract Section 4.2 specifies $850/day. This invoice charges $950/day × 22 days. Additionally, incident INC-2026-1104 breached the 4-hour SLA threshold — a $50,000 deduction applies per Section 8.1 but was not applied.</div>
+              <div class="citation-line">contract.section_4_2.daily_rate → invoice.line_3.unit_price</div>
+              <div class="card-meta">
+                <span>Found 47 minutes ago</span>
+                <span>Invoice due: Friday</span>
+                <span>Confidence: 94%</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <div class="recovery-badge">$52,200</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-detail open" id="detail-ic-1">
+          <div class="detail-grid">
+            <div class="detail-field">
+              <div class="detail-label">Contracted rate</div>
+              <div class="detail-value">$850 / day (Section 4.2)</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Invoiced rate</div>
+              <div class="detail-value red" style="color:var(--red)">$950 / day (line 3)</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Days billed</div>
+              <div class="detail-value">22</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Rate overcharge</div>
+              <div class="detail-value" style="color:var(--red)">$2,200</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">SLA penalty (Section 8.1)</div>
+              <div class="detail-value">$50,000 — not applied</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Related incident</div>
+              <div class="detail-value">INC-2026-1104 · 1h 43m over threshold</div>
+            </div>
+          </div>
+          <div class="citation-block">
+            <div class="citation-block-label">Citations</div>
+            <div class="citation-row">
+              <span class="citation-source">contract.section_4_2.daily_rate</span>
+              <span class="citation-arrow">→</span>
+              <span class="citation-value">$850</span>
+            </div>
+            <div class="citation-row">
+              <span class="citation-source">invoice.line_3.unit_price</span>
+              <span class="citation-arrow">→</span>
+              <span class="citation-value">$950</span>
+            </div>
+            <div class="citation-row">
+              <span class="citation-source">contract.section_8_1.penalty_amount</span>
+              <span class="citation-arrow">→</span>
+              <span class="citation-value">$50,000</span>
+            </div>
+            <div class="citation-row">
+              <span class="citation-source">servicenow.INC-2026-1104.resolution_time</span>
+              <span class="citation-arrow">→</span>
+              <span class="citation-value">343 minutes (threshold: 240)</span>
+            </div>
+          </div>
+          <div class="action-row" id="actions-ic-1">
+            <button class="btn primary" onclick="resolveAction('actions-ic-1','Dispute raised — sent to vendor')">Dispute line 3 rate</button>
+            <button class="btn" onclick="resolveAction('actions-ic-1','SLA deduction applied — $50,000 flagged for credit')">Apply SLA deduction</button>
+            <button class="btn" onclick="resolveAction('actions-ic-1','Escalated to CFO')">Escalate to CFO</button>
+            <button class="btn" style="margin-left:auto;color:var(--slate)" onclick="resolveAction('actions-ic-1','Marked as reviewed — no action taken')">Dismiss</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insight 2 — medium -->
+      <div class="insight-card" id="ic-2">
+        <div class="card-main" onclick="toggleInsight('ic-2')">
+          <div class="severity-bar medium"></div>
+          <div class="card-body">
+            <div class="card-icon">⚡</div>
+            <div class="card-content">
+              <div class="card-eyebrow">
+                Contract renewal risk · Vendor Contract
+                <span class="severity-pill medium">Medium</span>
+              </div>
+              <div class="card-title">Logistics vendor contract expires in 23 days — no renewal discussion initiated</div>
+              <div class="card-desc">Auto-renews at current terms unless notice is given by Friday. SLA performance this quarter was 91% against a 99.5% commitment.</div>
+              <div class="citation-line">contract.contract_end_date → 2026-07-28</div>
+              <div class="card-meta">
+                <span>Found 3 hours ago</span>
+                <span>Notice deadline: Friday</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <div class="recovery-badge" style="color:var(--amber)">At risk</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-detail" id="detail-ic-2">
+          <div class="detail-grid">
+            <div class="detail-field">
+              <div class="detail-label">Contract end date</div>
+              <div class="detail-value">2026-07-28</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Notice required</div>
+              <div class="detail-value">30 days (Section 12.1)</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">SLA performance Q2</div>
+              <div class="detail-value" style="color:var(--amber)">91.2% (committed: 99.5%)</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Renewal value</div>
+              <div class="detail-value">$180,000 / year</div>
+            </div>
+          </div>
+          <div class="action-row" id="actions-ic-2">
+            <button class="btn primary" onclick="resolveAction('actions-ic-2','Renewal review scheduled')">Schedule renewal review</button>
+            <button class="btn" onclick="resolveAction('actions-ic-2','Renegotiation flag added')">Flag for renegotiation</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insight 3 — medium -->
+      <div class="insight-card" id="ic-3">
+        <div class="card-main" onclick="toggleInsight('ic-3')">
+          <div class="severity-bar medium"></div>
+          <div class="card-body">
+            <div class="card-icon">◈</div>
+            <div class="card-content">
+              <div class="card-eyebrow">
+                Volume discount · Vendor Contract
+                <span class="severity-pill medium">Medium</span>
+              </div>
+              <div class="card-title">Software vendor — volume discount threshold reached but not applied to last invoice</div>
+              <div class="card-desc">Contract Section 6.3 specifies a 12% discount when quarterly spend exceeds $50,000. Q2 spend was $63,400 — discount was not applied to the June invoice.</div>
+              <div class="citation-line">contract.section_6_3.discount_threshold → invoice.quarterly_total</div>
+              <div class="card-meta">
+                <span>Found yesterday</span>
+                <span>Discount value: $7,608</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <div class="recovery-badge">$7,608</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-detail" id="detail-ic-3">
+          <div class="detail-grid">
+            <div class="detail-field">
+              <div class="detail-label">Discount threshold</div>
+              <div class="detail-value">$50,000 / quarter</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Q2 actual spend</div>
+              <div class="detail-value">$63,400</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Discount rate</div>
+              <div class="detail-value">12% (Section 6.3)</div>
+            </div>
+            <div class="detail-field">
+              <div class="detail-label">Unclaimed discount</div>
+              <div class="detail-value" style="color:var(--emerald)">$7,608</div>
+            </div>
+          </div>
+          <div class="action-row" id="actions-ic-3">
+            <button class="btn primary" onclick="resolveAction('actions-ic-3','Credit request sent to vendor')">Request credit memo</button>
+            <button class="btn" onclick="resolveAction('actions-ic-3','Applied to next invoice')">Apply to next invoice</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RECORDS -->
+  <div class="main" id="view-records">
+    <div class="page-header">
+      <div class="page-title">Records</div>
+      <div class="page-sub">All records across active applications — 14 vendor contracts</div>
+    </div>
+    <div class="action-bar">
+      <div class="filter-chip active">Vendor Contract (14)</div>
+      <div class="filter-chip">Active (9)</div>
+      <div class="filter-chip">Expiring (2)</div>
+      <div class="filter-chip">Flagged (3)</div>
+      <div class="spacer"></div>
+      <button class="btn primary">+ Upload contract</button>
+    </div>
+    <div class="content-area">
+      <div class="records-table">
+        <div class="table-header">
+          <span>Vendor</span>
+          <span>Value</span>
+          <span>Expires</span>
+          <span>SLA</span>
+          <span>Status</span>
+          <span>Insights</span>
+        </div>
+        <div class="table-row" onclick="showView('insights')">
+          <div><div class="record-name">Cloud Infrastructure Services</div><div class="record-sub">Annual · Renewed Mar 2026</div></div>
+          <div style="font-family:var(--font-mono);font-size:13px">$228,000</div>
+          <div style="font-family:var(--font-mono);font-size:12px">2027-03-15</div>
+          <div><span class="status-pill flagged">91%</span></div>
+          <div><span class="status-pill active">Active</span></div>
+          <div><span class="status-pill flagged">2 open</span></div>
+        </div>
+        <div class="table-row">
+          <div><div class="record-name">Logistics Partner Ltd</div><div class="record-sub">Annual · Expiring soon</div></div>
+          <div style="font-family:var(--font-mono);font-size:13px">$180,000</div>
+          <div style="font-family:var(--font-mono);font-size:12px">2026-07-28</div>
+          <div><span class="status-pill expiring">91%</span></div>
+          <div><span class="status-pill expiring">Expiring</span></div>
+          <div><span class="status-pill flagged">1 open</span></div>
+        </div>
+        <div class="table-row">
+          <div><div class="record-name">Enterprise Software Co</div><div class="record-sub">Quarterly · Volume tier active</div></div>
+          <div style="font-family:var(--font-mono);font-size:13px">$63,400 Q2</div>
+          <div style="font-family:var(--font-mono);font-size:12px">2027-01-01</div>
+          <div><span class="status-pill active">99.8%</span></div>
+          <div><span class="status-pill active">Active</span></div>
+          <div><span class="status-pill flagged">1 open</span></div>
+        </div>
+        <div class="table-row">
+          <div><div class="record-name">Security Vendor Inc</div><div class="record-sub">Annual · Auto-renews</div></div>
+          <div style="font-family:var(--font-mono);font-size:13px">$95,000</div>
+          <div style="font-family:var(--font-mono);font-size:12px">2026-12-01</div>
+          <div><span class="status-pill active">100%</span></div>
+          <div><span class="status-pill active">Active</span></div>
+          <div style="color:var(--slate);font-size:12px">None</div>
+        </div>
+        <div class="table-row">
+          <div><div class="record-name">Connectivity Solutions</div><div class="record-sub">Multi-year · 2nd year</div></div>
+          <div style="font-family:var(--font-mono);font-size:13px">$312,000</div>
+          <div style="font-family:var(--font-mono);font-size:12px">2028-06-30</div>
+          <div><span class="status-pill active">99.9%</span></div>
+          <div><span class="status-pill review">In review</span></div>
+          <div style="color:var(--slate);font-size:12px">None</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPROVALS -->
+  <div class="main" id="view-approvals">
+    <div class="page-header">
+      <div class="page-title">Approvals</div>
+      <div class="page-sub">Pending state transitions that require sign-off — across all applications</div>
+    </div>
+    <div class="action-bar">
+      <div class="filter-chip active">Pending (2)</div>
+      <div class="filter-chip">Approved this week (7)</div>
+      <div class="filter-chip">Returned (1)</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="content-area">
+      <div class="approval-card">
+        <div class="approval-header">
+          <div>
+            <div class="approval-title">Vendor Contract — CFO Approval required</div>
+            <div class="approval-meta">Transition: Legal Review → Active · Waiting 18 hours · You are resolved approver for role "CFO"</div>
+          </div>
+          <span class="status-pill expiring">Pending 18h</span>
+        </div>
+        <div class="approval-fields">
+          <div><div class="af-label">Vendor</div><div class="af-value">Security Vendor Inc</div></div>
+          <div><div class="af-label">Annual value</div><div class="af-value">$84,000</div></div>
+          <div><div class="af-label">Penalty clause</div><div class="af-value">$50K · SLA breach &gt; 4h</div></div>
+          <div><div class="af-label">Legal review</div><div class="af-value" style="color:var(--emerald)">✓ Completed</div></div>
+          <div><div class="af-label">Condition</div><div class="af-value">Value &gt; $50,000</div></div>
+          <div><div class="af-label">Contract end</div><div class="af-value">2026-12-01</div></div>
+        </div>
+        <div class="action-row" id="appr-1">
+          <button class="btn primary" onclick="resolveAction('appr-1','✓ Approved — contract moved to Active')">Approve</button>
+          <button class="btn" onclick="resolveAction('appr-1','↩ Returned to Legal Review')">Return to Legal</button>
+          <button class="btn" onclick="showView('records')">View contract</button>
+        </div>
+      </div>
+
+      <div class="approval-card">
+        <div class="approval-header">
+          <div>
+            <div class="approval-title">Vendor Contract — Legal Review required</div>
+            <div class="approval-meta">Transition: Draft → Legal Review · New upload · Assigned to Legal-Reviewers group</div>
+          </div>
+          <span class="status-pill review">New</span>
+        </div>
+        <div class="approval-fields">
+          <div><div class="af-label">Vendor</div><div class="af-value">New Cloud Provider</div></div>
+          <div><div class="af-label">Annual value</div><div class="af-value">$145,000</div></div>
+          <div><div class="af-label">Extracted fields</div><div class="af-value" style="color:var(--emerald)">8/8 · high confidence</div></div>
+          <div><div class="af-label">Uploaded by</div><div class="af-value">Priya Sharma</div></div>
+          <div><div class="af-label">Uploaded</div><div class="af-value">2 hours ago</div></div>
+          <div><div class="af-label">Penalty clause</div><div class="af-value">$25K · breach &gt; 2h</div></div>
+        </div>
+        <div class="action-row" id="appr-2">
+          <button class="btn primary" onclick="resolveAction('appr-2','✓ Sent to Legal Review queue')">Send to Legal</button>
+          <button class="btn" onclick="resolveAction('appr-2','↩ Returned to uploader for clarification')">Return</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORTS -->
+  <div class="main" id="view-reports">
+    <div class="page-header">
+      <div class="page-title">Reports</div>
+      <div class="page-sub">Recovery, throughput, and vendor risk — June 2026</div>
+    </div>
+    <div class="content-area">
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">Total recovered</div>
+          <div class="stat-value green">$84,200</div>
+          <div class="stat-change">Jun 2026 · 6 invoices</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Invoices checked</div>
+          <div class="stat-value">142</div>
+          <div class="stat-change">100% automated</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Error rate found</div>
+          <div class="stat-value amber">4.2%</div>
+          <div class="stat-change">vs. 39% industry avg</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg time to resolve</div>
+          <div class="stat-value">2.1h</div>
+          <div class="stat-change">was 3.4 days manually</div>
+        </div>
+      </div>
+      <div class="section-label">Top recovery sources</div>
+      <div class="records-table">
+        <div class="table-header" style="grid-template-columns:2fr 1fr 1fr 1fr">
+          <span>Vendor</span><span>Invoices checked</span><span>Discrepancies</span><span>Recovered</span>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1fr 1fr">
+          <div><div class="record-name">Cloud Infrastructure Services</div></div>
+          <div style="font-family:var(--font-mono)">38</div>
+          <div><span class="status-pill flagged">3</span></div>
+          <div style="font-family:var(--font-mono);color:var(--emerald);font-weight:700">$52,200</div>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1fr 1fr">
+          <div><div class="record-name">Enterprise Software Co</div></div>
+          <div style="font-family:var(--font-mono)">12</div>
+          <div><span class="status-pill flagged">2</span></div>
+          <div style="font-family:var(--font-mono);color:var(--emerald);font-weight:700">$24,400</div>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1fr 1fr">
+          <div><div class="record-name">Logistics Partner Ltd</div></div>
+          <div style="font-family:var(--font-mono)">24</div>
+          <div><span class="status-pill flagged">1</span></div>
+          <div style="font-family:var(--font-mono);color:var(--emerald);font-weight:700">$7,600</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASK -->
+  <div class="main" id="view-ask">
+    <div class="page-header">
+      <div class="page-title">Ask</div>
+      <div class="page-sub">Ask anything across your records and insights — answers cite the exact field they came from</div>
+    </div>
+    <div class="content-area">
+      <div class="ask-box">
+        <div class="ask-icon">◈</div>
+        <input class="ask-input" id="ask-input" placeholder="Which vendors are overbilling us right now?" onkeydown="if(event.key==='Enter')runAsk()">
+        <button class="btn primary" onclick="runAsk()">Ask</button>
+      </div>
+      <div id="ask-response" style="display:none">
+        <div class="ask-response">
+          <div class="ask-q" id="ask-q-display"></div>
+          <div class="ask-a" id="ask-a-display"></div>
+          <div class="ask-cite" id="ask-cite-display"></div>
+        </div>
+      </div>
+      <div class="section-label">Try asking</div>
+      <div class="suggestion-chips">
+        <div class="suggestion-chip" onclick="askSuggestion(this)">Which vendors are overbilling us right now?</div>
+        <div class="suggestion-chip" onclick="askSuggestion(this)">How much have we recovered this quarter?</div>
+        <div class="suggestion-chip" onclick="askSuggestion(this)">Which contracts expire in the next 60 days?</div>
+        <div class="suggestion-chip" onclick="askSuggestion(this)">Which contracts have SLA performance below 95%?</div>
+        <div class="suggestion-chip" onclick="askSuggestion(this)">Are there any volume discounts we haven't claimed?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ADMIN VIEWS ════════════════════════════════ -->
+
+  <!-- APPLICATIONS -->
+  <div class="main" id="view-applications">
+    <div class="page-header">
+      <div class="page-title">Applications</div>
+      <div class="page-sub">Document-based applications — each one becomes a source of records and insights</div>
+    </div>
+    <div class="action-bar">
+      <div class="spacer"></div>
+      <button class="btn primary">+ New application</button>
+    </div>
+    <div class="content-area">
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Vendor Contract</div>
+          <div class="desc">14 records · 3 open insights · State flow: Draft → Legal Review → CFO Approval → Active → Expiring → Terminated</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill active">Live</span>
+          <button class="btn">Configure</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Car Service Record</div>
+          <div class="desc">0 records · Not yet linked to a Context Object</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill review">Draft</span>
+          <button class="btn">Configure</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXT OBJECTS -->
+  <div class="main" id="view-contextobjects">
+    <div class="page-header">
+      <div class="page-title">Context Objects</div>
+      <div class="page-sub">Reasoning objects — each one defines what the AI knows and what it can answer</div>
+    </div>
+    <div class="action-bar">
+      <div class="spacer"></div>
+      <button class="btn primary">+ New context object</button>
+    </div>
+    <div class="content-area">
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Vendor_Contract</div>
+          <div class="desc">Source: Vendor Contract (Application) · Related: ServiceNow Incident · Queries: penalty_risk, renewal_outlook · Identity: escalation_contact, account_executive</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill active">Live</span>
+          <button class="btn">Configure</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Incident</div>
+          <div class="desc">Source: ServiceNow · Related: Sales_Deal, Employee, Vendor_Contract · Queries: root_cause, impact_scope, owner_recommendation</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill active">Live</span>
+          <button class="btn">Configure</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Sales_Deal</div>
+          <div class="desc">Source: Salesforce · Related: Incident, Employee · Queries: renewal_risk, deal_health</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill review">Draft</span>
+          <button class="btn">Configure</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONNECTORS -->
+  <div class="main" id="view-connectors">
+    <div class="page-header">
+      <div class="page-title">Connectors</div>
+      <div class="page-sub">Connected systems — each connector is a source of live data for Context Objects</div>
+    </div>
+    <div class="content-area">
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">ServiceNow</div>
+          <div class="desc">Used by: Incident, Vendor_Contract · Last sync: 2 minutes ago</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill active">Connected</span>
+          <button class="btn">Manage</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Salesforce</div>
+          <div class="desc">Used by: Sales_Deal · Last sync: 4 minutes ago</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill active">Connected</span>
+          <button class="btn">Manage</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Workday</div>
+          <div class="desc">Used by: Employee · Last sync: 6 minutes ago</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill active">Connected</span>
+          <button class="btn">Manage</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">NetSuite AP</div>
+          <div class="desc">Invoice source for Vendor_Contract · Last sync: 1 minute ago</div>
+        </div>
+        <div class="admin-card-right">
+          <span class="status-pill active">Connected</span>
+          <button class="btn">Manage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USERS -->
+  <div class="main" id="view-users">
+    <div class="page-header">
+      <div class="page-title">Users & Roles</div>
+      <div class="page-sub">Team members and role resolution — how ContextIQ knows who to notify</div>
+    </div>
+    <div class="content-area">
+      <div class="records-table">
+        <div class="table-header" style="grid-template-columns:2fr 1fr 1.5fr 1fr">
+          <span>Name</span><span>Role</span><span>Resolved as</span><span>Status</span>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1.5fr 1fr">
+          <div><div class="record-name">Priya Sharma</div><div class="record-sub">AP Manager</div></div>
+          <div>AP Manager</div>
+          <div style="font-family:var(--font-mono);font-size:12px">Auto — Workday</div>
+          <div><span class="status-pill active">Active</span></div>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1.5fr 1fr">
+          <div><div class="record-name">Raj Patel</div><div class="record-sub">CFO</div></div>
+          <div>CFO</div>
+          <div style="font-family:var(--font-mono);font-size:12px">Manual</div>
+          <div><span class="status-pill active">Active</span></div>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1.5fr 1fr">
+          <div><div class="record-name">Legal-Reviewers</div><div class="record-sub">Group · 4 members</div></div>
+          <div>Legal team</div>
+          <div style="font-family:var(--font-mono);font-size:12px">Workday group</div>
+          <div><span class="status-pill active">Active</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="main" id="view-notifications">
+    <div class="page-header">
+      <div class="page-title">Notifications</div>
+      <div class="page-sub">Where insights and approvals get routed — by role and channel</div>
+    </div>
+    <div class="content-area">
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Invoice discrepancy → AP Manager</div>
+          <div class="desc">Channel: Slack DM · Trigger: Insight severity high or medium · Resolved from: ap_manager identity field</div>
+        </div>
+        <div class="admin-card-right"><span class="status-pill active">Active</span><button class="btn">Edit</button></div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">CFO Approval required → CFO</div>
+          <div class="desc">Channel: Slack DM · Trigger: State reaches CFO Approval · Resolved from: cfo identity field</div>
+        </div>
+        <div class="admin-card-right"><span class="status-pill active">Active</span><button class="btn">Edit</button></div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Contract expiring → Procurement manager</div>
+          <div class="desc">Channel: Slack DM · Trigger: 30 days before expiry · Resolved from: procurement_manager identity field</div>
+        </div>
+        <div class="admin-card-right"><span class="status-pill active">Active</span><button class="btn">Edit</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="main" id="view-settings">
+    <div class="page-header">
+      <div class="page-title">Settings</div>
+      <div class="page-sub">Tenant configuration, API access, and audit log</div>
+    </div>
+    <div class="content-area">
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Tenant</div>
+          <div class="desc">contextiq.app/t/acme-corp · Plan: Enterprise · Region: us-east-1</div>
+        </div>
+        <div class="admin-card-right"><button class="btn">Edit</button></div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">API Key</div>
+          <div class="desc">ciq_live_••••••••••••3f7a · Created: Jan 2026</div>
+        </div>
+        <div class="admin-card-right"><button class="btn">Rotate</button></div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-left">
+          <div class="name">Audit log</div>
+          <div class="desc">All actions logged with user, timestamp, and field-level change · Retained 90 days</div>
+        </div>
+        <div class="admin-card-right"><button class="btn">View log</button></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- body-layout -->
+
+<script>
+// ─── Navigation ────────────────────────────────────────────
+var currentTop = 'workspace';
+var currentView = 'insights';
+var currentAdmin = 'applications';
+
+function switchTop(top) {
+  currentTop = top;
+  document.getElementById('tt-workspace').classList.toggle('active', top === 'workspace');
+  document.getElementById('tt-admin').classList.toggle('active', top === 'admin');
+  document.getElementById('sidebar-workspace').style.display = top === 'workspace' ? 'flex' : 'none';
+  document.getElementById('sidebar-admin').style.display = top === 'admin' ? 'flex' : 'none';
+
+  // Show correct content
+  if (top === 'workspace') {
+    showView(currentView);
+    hideAdminViews();
+  } else {
+    hideWorkspaceViews();
+    showAdminView(currentAdmin);
+  }
+}
+
+var workspaceViews = ['home','insights','records','approvals','reports','ask'];
+var adminViews = ['applications','contextobjects','connectors','users','notifications','settings'];
+
+function hideWorkspaceViews() {
+  workspaceViews.forEach(function(v) {
+    document.getElementById('view-' + v).classList.remove('active');
+  });
+}
+
+function hideAdminViews() {
+  adminViews.forEach(function(v) {
+    document.getElementById('view-' + v).classList.remove('active');
+  });
+}
+
+function showView(name) {
+  currentView = name;
+  hideWorkspaceViews();
+  hideAdminViews();
+  document.getElementById('view-' + name).classList.add('active');
+
+  // Update sidebar active state
+  workspaceViews.forEach(function(v) {
+    var el = document.getElementById('nav-' + v);
+    if (el) el.classList.toggle('active', v === name);
+  });
+}
+
+function showAdminView(name) {
+  currentAdmin = name;
+  hideWorkspaceViews();
+  hideAdminViews();
+  document.getElementById('view-' + name).classList.add('active');
+
+  adminViews.forEach(function(v) {
+    var el = document.getElementById('nav-' + v);
+    if (el) el.classList.toggle('active', v === name);
+  });
+}
+
+// ─── Insight cards ─────────────────────────────────────────
+function toggleInsight(id) {
+  var card = document.getElementById(id);
+  var detail = document.getElementById('detail-' + id);
+  if (!detail) return;
+  var isOpen = detail.classList.contains('open');
+  detail.classList.toggle('open', !isOpen);
+  card.classList.toggle('expanded', !isOpen);
+}
+
+function filterInsight(el, type) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+// ─── Actions ───────────────────────────────────────────────
+function resolveAction(containerId, message) {
+  var container = document.getElementById(containerId);
+  container.innerHTML = '<span class="ack">✓ ' + message + '</span>';
+}
+
+// ─── Ask ───────────────────────────────────────────────────
+var askAnswers = {
+  'overbill': {
+    q: 'Which vendors are overbilling us right now?',
+    a: 'Two vendors have active billing discrepancies. Cloud Infrastructure Services (INV-2026-0847) is overbilling at $950/day against a contracted rate of $850/day — $2,200 overcharge — and a $50,000 SLA penalty was not deducted. Enterprise Software Co did not apply the 12% volume discount on their June invoice despite Q2 spend exceeding the $50,000 threshold.',
+    cite: 'Cited: contract.section_4_2.daily_rate, invoice.line_3.unit_price, contract.section_8_1.penalty_amount, contract.section_6_3.discount_threshold'
+  },
+  'recover': {
+    q: 'How much have we recovered this quarter?',
+    a: 'Total recovered in Q2 2026: $84,200 across 6 invoices. Largest single recovery: $52,200 from Cloud Infrastructure Services (rate overcharge + SLA penalty). Average time from insight to resolution: 2.1 hours.',
+    cite: 'Cited: insights.resolved.recovery_amount, insights.resolved.resolution_time'
+  },
+  'expire': {
+    q: 'Which contracts expire in the next 60 days?',
+    a: 'One contract expires within 60 days: Logistics Partner Ltd (2026-07-28, 23 days away). Notice must be given by Friday to avoid auto-renewal at current terms. SLA performance this quarter was 91.2% against a 99.5% commitment — worth renegotiating before renewal.',
+    cite: 'Cited: contract.contract_end_date, contract.section_12_1.notice_period, contract.sla_performance_q2'
+  },
+  'sla': {
+    q: 'Which contracts have SLA performance below 95%?',
+    a: 'Two contracts are below 95% SLA performance: Cloud Infrastructure Services at 91% and Logistics Partner Ltd at 91.2%. Both have penalty clauses — Cloud Infrastructure\'s triggered once this quarter (INC-2026-1104, 1h 43m over threshold).',
+    cite: 'Cited: contract.sla_commitments, servicenow.incident.resolution_time, contract.penalty_clause_amount'
+  },
+  'discount': {
+    q: 'Are there any volume discounts we haven\'t claimed?',
+    a: 'Yes — Enterprise Software Co has an unclaimed volume discount of $7,608. Section 6.3 specifies a 12% discount when quarterly spend exceeds $50,000. Q2 spend was $63,400 but the discount was not applied to the June invoice.',
+    cite: 'Cited: contract.section_6_3.discount_threshold, invoice.quarterly_total, contract.section_6_3.discount_rate'
+  },
+};
+
+function runAsk() {
+  var input = document.getElementById('ask-input').value.trim();
+  if (!input) return;
+  processAsk(input);
+}
+
+function askSuggestion(el) {
+  var text = el.textContent;
+  document.getElementById('ask-input').value = text;
+  processAsk(text);
+}
+
+function processAsk(text) {
+  var lower = text.toLowerCase();
+  var key = 'overbill';
+  if (lower.includes('recover')) key = 'recover';
+  else if (lower.includes('expire') || lower.includes('60 day')) key = 'expire';
+  else if (lower.includes('sla') || lower.includes('performance')) key = 'sla';
+  else if (lower.includes('discount')) key = 'discount';
+
+  var data = askAnswers[key];
+  document.getElementById('ask-q-display').textContent = 'You asked: "' + data.q + '"';
+  document.getElementById('ask-a-display').textContent = data.a;
+  document.getElementById('ask-cite-display').textContent = data.cite;
+  document.getElementById('ask-response').style.display = 'block';
+}
+
+// ─── Init ──────────────────────────────────────────────────
+showView('insights');
+</script>
+
+</body>
+</html>

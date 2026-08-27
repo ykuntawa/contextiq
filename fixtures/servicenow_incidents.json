@@ -1,0 +1,46 @@
+[
+  {
+    "id": "INC0010023",
+    "company": "Bright Path Logistics",
+    "short_description": "Recurring VPN outages affecting remote support team",
+    "category": "Network",
+    "priority": "P2",
+    "state": "In Progress",
+    "opened_at": "2026-06-02T14:12:00Z",
+    "resolved_at": null,
+    "assigned_to": "network-ops@acme.com"
+  },
+  {
+    "id": "INC0010047",
+    "company": "Bright Path Logistics",
+    "short_description": "Vendor support response delay reported by network operations",
+    "category": "Vendor Support",
+    "priority": "P2",
+    "state": "Resolved",
+    "opened_at": "2026-06-10T08:00:00Z",
+    "resolved_at": "2026-06-18T09:41:00Z",
+    "assigned_to": "vendor-mgmt@acme.com"
+  },
+  {
+    "id": "INC0010091",
+    "company": "Meridian Office Supply",
+    "short_description": "Invoice processing delay due to connector timeout",
+    "category": "Integration",
+    "priority": "P0",
+    "state": "Open",
+    "opened_at": "2026-07-01T08:05:00Z",
+    "resolved_at": null,
+    "assigned_to": "ap-ops@acme.com"
+  },
+  {
+    "id": "INC0010142",
+    "company": "Sterling Components Inc.",
+    "short_description": "Vendor support response delay reported by IT Ops for Sterling Components engagement",
+    "category": "Vendor Support",
+    "priority": "P1",
+    "state": "Resolved",
+    "opened_at": "2026-04-08T11:20:00Z",
+    "resolved_at": "2026-04-17T09:00:00Z",
+    "assigned_to": "vendor-mgmt@acme.com"
+  }
+]

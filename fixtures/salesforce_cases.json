@@ -1,0 +1,50 @@
+[
+  {
+    "id": "5003000000D8kA1",
+    "CaseNumber": "00012204",
+    "Account": "Northwind Networks",
+    "Subject": "VPN renewal support ticket unanswered for 6 days",
+    "Priority": "High",
+    "Status": "Closed",
+    "Origin": "Email",
+    "CreatedDate": "2026-02-20T09:15:00Z",
+    "ClosedDate": "2026-03-01T16:40:00Z",
+    "Owner": "vendor-mgmt@acme.com"
+  },
+  {
+    "id": "5003000000D8kB2",
+    "CaseNumber": "00012311",
+    "Account": "Fenwick Analytics",
+    "Subject": "Licensing portal outage blocking platform activation",
+    "Priority": "Medium",
+    "Status": "Working",
+    "Origin": "Web",
+    "CreatedDate": "2026-05-01T13:22:00Z",
+    "ClosedDate": null,
+    "Owner": "vendor-mgmt@acme.com"
+  },
+  {
+    "id": "5003000000D8kC3",
+    "CaseNumber": "00012398",
+    "Account": "Sterling Components Inc.",
+    "Subject": "Delayed response on quality escalation for housing unit shipment",
+    "Priority": "High",
+    "Status": "Closed",
+    "Origin": "Phone",
+    "CreatedDate": "2026-04-09T08:05:00Z",
+    "ClosedDate": "2026-04-16T14:30:00Z",
+    "Owner": "vendor-mgmt@acme.com"
+  },
+  {
+    "id": "5003000000D8kD4",
+    "CaseNumber": "00012450",
+    "Account": "Harrow Logistics",
+    "Subject": "Damaged pallet racking shipment, replacement requested",
+    "Priority": "Low",
+    "Status": "New",
+    "Origin": "Web",
+    "CreatedDate": "2026-05-10T11:00:00Z",
+    "ClosedDate": null,
+    "Owner": "vendor-mgmt@acme.com"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "EMP-2231",
+    "name": "Jordan Whitfield",
+    "email": "jordan.whitfield@acme.com",
+    "title": "AP Manager",
+    "department": "Finance",
+    "manager_id": "EMP-1042"
+  },
+  {
+    "id": "EMP-1042",
+    "name": "Priya Anand",
+    "email": "priya.anand@acme.com",
+    "title": "CFO",
+    "department": "Finance",
+    "manager_id": null
+  },
+  {
+    "id": "EMP-3305",
+    "name": "Marcus Ito",
+    "email": "marcus.ito@acme.com",
+    "title": "Legal Counsel",
+    "department": "Legal",
+    "manager_id": "EMP-1042"
+  }
+]
